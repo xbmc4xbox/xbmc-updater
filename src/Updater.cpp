@@ -198,7 +198,8 @@ bool CUpdater::CheckForUpdate()
       for (CVariant::iterator_array it = data.begin_array(); it != data.end_array(); ++it)
       {
         CVariant release = *it;
-        if (!release.isObject() || !release.isMember("tag_name"))
+        if (!release.isObject() || !release.isMember("tag_name") ||
+            release["draft"].asBoolean() || release["prerelease"].asBoolean())
           continue;
 
         std::string strVersion = release["tag_name"].asString();
