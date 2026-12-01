@@ -89,6 +89,8 @@ int main(void)
   while (!m_application->IsStopping())
   {
     m_application->Render();
+    // Avoid busy-polling the UI while the updater runs.
+    Sleep(16);
   }
 
   m_updater->StopThread();
